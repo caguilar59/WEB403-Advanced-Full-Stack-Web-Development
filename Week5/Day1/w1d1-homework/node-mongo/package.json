@@ -1,0 +1,19 @@
+{
+  "name": "m6-w1-d1-homework-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express and Mongoose inventory CRUD API for Module 6 Week 1 Day 1",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "import:inventories": "mongoimport --db react-crud --collection inventories --drop --file ../inventories.json"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.12.1"
+  }
+}
