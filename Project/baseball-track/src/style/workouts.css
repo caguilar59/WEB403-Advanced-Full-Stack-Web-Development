@@ -1,0 +1,61 @@
+.workouts-page {
+    padding-right: clamp(1rem, 3vw, 3rem);
+    padding-left: clamp(1rem, 3vw, 3rem);
+}
+
+.workout-history-panel {
+    position: sticky;
+    top: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #e4e7ec;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0.25rem 1rem rgba(16, 24, 40, 0.06);
+}
+
+.workout-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.workout-history-scroll {
+    max-height: calc(100vh - 13rem);
+    min-height: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.2rem 0.45rem 0.2rem 0;
+    scrollbar-gutter: stable;
+}
+
+.workout-history-card {
+    margin-top: 0.85rem;
+    padding: 1rem;
+    border-radius: 0.8rem;
+}
+
+.workout-history-details,
+.workout-history-notes {
+    margin-bottom: 0.75rem;
+    color: #667085;
+    font-size: 0.9rem;
+}
+
+.workout-history-notes {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+    .workout-history-panel {
+        position: static;
+    }
+
+    .workout-history-scroll {
+        max-height: 55vh;
+        min-height: 0;
+    }
+}

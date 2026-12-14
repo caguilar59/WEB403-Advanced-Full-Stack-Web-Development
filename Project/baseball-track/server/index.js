@@ -1,0 +1,54 @@
+require("dotenv").config();
+
+const express = require("express");
+const connectDB = require("./config/db");
+
+const authRoutes = require("./routes/authRoutes");
+const workoutRoutes = require("./routes/workoutRoutes");
+
+const cors = require("cors");
+
+const app = express();
+
+app.use(express.json());
+
+app.use(cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+// API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/workouts", workoutRoutes);
+
+// Health Check
+app.get("/api/health", (req, res) => {
+    res.json({ ok: true });
+});
+
+// Start Server
+async function start() {
+    if (
+        !process.env.MONGODB_URI ||
+        !process.env.JWT_SECRET ||
+        process.env.JWT_SECRET.length < 32
+    ) {
+        throw new Error(
+            "Set MONGODB_URI and a JWT_SECRET of at least 32 characters in .env"
+        );
+    }
+
+    await connectDB();
+
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        console.log(`API listening on port ${PORT}`);
+    });
+}
+
+start().catch((error) => {
+    console.error("Could not start API:", error.message);
+    process.exit(1);
+});

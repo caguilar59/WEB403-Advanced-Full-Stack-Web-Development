@@ -1,0 +1,139 @@
+.workout-calendar {
+    max-width: 760px;
+    padding: 1.25rem;
+    border-radius: 1rem;
+}
+
+.workout-form {
+    max-width: 760px;
+}
+
+.workout-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.workout-calendar-month-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.workout-calendar-month-controls .btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.workout-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.workout-calendar-weekday {
+    padding: 0.45rem 0.2rem;
+    color: #667085;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.workout-calendar-empty,
+.workout-calendar-day {
+    min-height: 4.5rem;
+    border-radius: 0.7rem;
+}
+
+.workout-calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.55rem;
+    border: 1px solid #e4e7ec;
+    background: #fff;
+    color: #344054;
+    text-align: left;
+    transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.workout-calendar-day:hover {
+    border-color: #86b7fe;
+    background: #f5f9ff;
+    transform: translateY(-1px);
+}
+
+.workout-calendar-day.is-selected {
+    border-color: #0d6efd;
+    background: #eaf2ff;
+    box-shadow: inset 0 0 0 1px #0d6efd;
+}
+
+.workout-calendar-day-number {
+    font-weight: 700;
+}
+
+.workout-calendar-count {
+    color: #087443;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.workout-calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    color: #667085;
+    font-size: 0.85rem;
+}
+
+.workout-calendar-legend-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #198754;
+}
+
+@media (max-width: 576px) {
+    .workout-calendar {
+        padding: 0.9rem;
+    }
+
+    .workout-calendar-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .workout-calendar-month-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .workout-calendar-grid {
+        gap: 0.25rem;
+    }
+
+    .workout-calendar-empty,
+    .workout-calendar-day {
+        min-height: 3.6rem;
+        border-radius: 0.5rem;
+    }
+
+    .workout-calendar-day {
+        padding: 0.35rem;
+    }
+
+    .workout-calendar-count {
+        font-size: 0.58rem;
+    }
+}
