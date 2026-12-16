@@ -4,11 +4,11 @@
 
 1. Copy `.env.example` to `.env` in the project root.
 2. Set `MONGODB_URI` to your MongoDB Atlas connection string (or the shown local MongoDB URI).
-3. Replace `JWT_SECRET` with a private random string of at least 32 characters. Keep `.env` private; it is ignored by Git.
+3. Replace `SESSION_SECRET` with a private random string of at least 32 characters. Keep `.env` private; it is ignored by Git.
 4. In one terminal, run `npm run server` to start the API on port 5000.
 5. In another terminal, run `npm start` to start React. Signup and sign-in send requests through the development proxy to the API.
 
-The API stores users in MongoDB and hashes passwords with Node's built-in scrypt before saving them. Signup and login return a one-day signed token and the user profile; the React app navigates to the dashboard on success.
+The API stores users and server-side sessions in MongoDB. The browser receives an HttpOnly session cookie; the session cookie is marked Secure in production. Passwords are hashed with Node's built-in scrypt. Signup and login create a session, and logout destroys it on the server.
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import "../../style/calendar.css"
+import "../../style/calendar.scss"
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -84,16 +84,16 @@ function Calendar({ selectedDate, setSelectedDate, workouts = [] }) {
                 </div>
             </div>
 
-            <div className="workout-calendar-grid" role="grid" aria-label={monthLabel}>
+            <div className="workout-calendar-grid" aria-label={monthLabel}>
                 {weekdays.map((weekday) => (
-                    <div className="workout-calendar-weekday" role="columnheader" key={weekday}>
+                    <div className="workout-calendar-weekday" key={weekday}>
                         {weekday}
                     </div>
                 ))}
 
                 {cells.map((day, index) => {
                     if (!day) {
-                        return <div className="workout-calendar-empty" role="gridcell" key={`empty-${index}`} />;
+                        return <div className="workout-calendar-empty" key={`empty-${index}`} />;
                     }
 
                     const value = dateKey(year, month, day);
@@ -109,7 +109,6 @@ function Calendar({ selectedDate, setSelectedDate, workouts = [] }) {
                     return (
                         <button
                             type="button"
-                            role="gridcell"
                             key={value}
                             className={`workout-calendar-day${isSelected ? " is-selected" : ""}${count ? " has-workouts" : ""}`}
                             aria-pressed={isSelected}

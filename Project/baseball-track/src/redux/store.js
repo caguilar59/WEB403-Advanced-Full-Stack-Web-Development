@@ -7,10 +7,4 @@ const store = configureStore({
     }
 });
 
-try {
-    sessionStorage.removeItem("baseball-track-auth");
-} catch {
-    // Session storage may be unavailable in restricted browser contexts.
-}
-
 export default store;

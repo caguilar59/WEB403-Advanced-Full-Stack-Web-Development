@@ -3,16 +3,29 @@ const User = require("../models/User");
 
 const {
     hashPassword,
-    passwordMatches,
-    issueToken
+    passwordMatches
 } = require("../utils/authUtils");
 
 function publicUser(user) {
     return {
         id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
         name: `${user.firstName} ${user.lastName}`,
         email: user.email
     };
+}
+
+function regenerateSession(req) {
+    return new Promise((resolve, reject) => {
+        req.session.regenerate((error) => error ? reject(error) : resolve());
+    });
+}
+
+function saveSession(req) {
+    return new Promise((resolve, reject) => {
+        req.session.save((error) => error ? reject(error) : resolve());
+    });
 }
 
 async function signup(req, res) {
@@ -56,9 +69,12 @@ async function signup(req, res) {
             passwordHash: await hashPassword(password)
         });
 
+        await regenerateSession(req);
+        req.session.userId = user.id;
+        await saveSession(req);
+
         return res.status(201).json({
-            user: publicUser(user),
-            token: issueToken(user)
+            user: publicUser(user)
         });
 
     } catch (error) {
@@ -104,10 +120,11 @@ async function login(req, res) {
             });
         }
 
-        return res.json({
-            user: publicUser(user),
-            token: issueToken(user)
-        });
+        await regenerateSession(req);
+        req.session.userId = user.id;
+        await saveSession(req);
+
+        return res.json({ user: publicUser(user) });
 
     } catch (error) {
         console.error("Login failed:", error.message);
@@ -118,7 +135,32 @@ async function login(req, res) {
     }
 }
 
+async function logout(req, res) {
+    const cookieName = "baseball-track.sid";
+    const cookieOptions = {
+        path: "/",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax"
+    };
+
+    req.session.destroy((error) => {
+        if (error) {
+            console.error("Logout failed:", error.message);
+            return res.status(500).json({ message: "Unable to end your session. Please try again." });
+        }
+        res.clearCookie(cookieName, cookieOptions);
+        return res.json({ message: "Signed out successfully." });
+    });
+}
+
+function currentSession(req, res) {
+    return res.json({ user: publicUser(req.user) });
+}
+
 module.exports = {
     signup,
-    login
+    login,
+    logout,
+    currentSession
 };

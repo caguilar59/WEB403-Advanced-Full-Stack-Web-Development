@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const authenticateToken = require("../middleware/authMiddleware");
+const requireSession = require("../middleware/authMiddleware");
 
 const {
     createWorkout,
@@ -11,15 +11,15 @@ const {
 } = require("../controllers/workoutController");
 
 // Get all workouts
-router.get("/", authenticateToken, getWorkouts);
+router.get("/", requireSession, getWorkouts);
 
 // Create a workout
-router.post("/", authenticateToken, createWorkout);
+router.post("/", requireSession, createWorkout);
 
 // Update a workout
-router.put("/:id", authenticateToken, updateWorkout);
+router.put("/:id", requireSession, updateWorkout);
 
 // Delete a workout
-router.delete("/:id", authenticateToken, deleteWorkout);
+router.delete("/:id", requireSession, deleteWorkout);
 
 module.exports = router;

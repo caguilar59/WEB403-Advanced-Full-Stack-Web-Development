@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { login } from "../../redux/authSlice";
+import "../../style/startup.scss";
 
 function LoginIn() {
     const navigate = useNavigate();
@@ -17,6 +18,7 @@ function LoginIn() {
         try {
             const response = await fetch("/api/auth/login", {
                 method: "POST",
+                credentials: "include",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(Object.fromEntries(form.entries())),
             });
@@ -32,9 +34,8 @@ function LoginIn() {
     }
 
     return (
-        <div className="container mt-5">
-
-            <div className="card shadow p-4 mx-auto" style={{ maxWidth: "500px" }}>
+        <main className="startup-page">
+            <div className="card auth-card shadow p-4 p-md-5">
 
                 {/* LOGIN */}
                 <form className="form" onSubmit={handleSubmit}>
@@ -92,7 +93,7 @@ function LoginIn() {
 
             </div>
 
-        </div>
+        </main>
     );
 }
 

@@ -1,16 +1,48 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../redux/authSlice";
 
 function Navbar() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+    const [loggingOut, setLoggingOut] = useState(false);
+    const [logoutError, setLogoutError] = useState("");
 
-    const handleLogout = () => {
-        dispatch(logout());
-        navigate("/login");
+    const handleLogout = async () => {
+        setLogoutError("");
+        if (!isAuthenticated) {
+            dispatch(logout());
+            navigate("/login");
+            return;
+        }
+
+        setLoggingOut(true);
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    dispatch(logout());
+                    navigate("/login");
+                    return;
+                }
+                throw new Error(data.message || "Unable to sign out securely. Please try again.");
+            }
+
+            dispatch(logout());
+            navigate("/login");
+        } catch (error) {
+            setLogoutError(error.message || "Unable to sign out securely. Please try again.");
+        } finally {
+            setLoggingOut(false);
+        }
     };
 
     return (
@@ -62,6 +94,12 @@ function Navbar() {
 
                     <div className="offcanvas-body">
 
+                        {logoutError && (
+                            <div className="alert alert-danger" role="alert">
+                                {logoutError}
+                            </div>
+                        )}
+
                         <div className="navbar-nav">
 
                             <Link className="nav-link" to="/dashboard">
@@ -82,9 +120,11 @@ function Navbar() {
 
                             <button
                                 className="nav-link btn btn-danger "
+                                type="button"
                                 onClick={handleLogout}
+                                disabled={loggingOut}
                             >
-                                Logout
+                                {loggingOut ? "Signing out…" : "Logout"}
                             </button>
 
                         </div>

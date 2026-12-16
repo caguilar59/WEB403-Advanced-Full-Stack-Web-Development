@@ -1,0 +1,24 @@
+@use "./variables" as *;
+
+.startup-page {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: $dashboard-hero-background;
+}
+
+.startup-card {
+    width: min(100%, 600px);
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgba(16, 43, 78, 0.22);
+}
+
+.auth-card {
+    width: min(100%, 500px);
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgba(16, 43, 78, 0.22);
+}

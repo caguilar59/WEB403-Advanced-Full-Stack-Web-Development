@@ -1,90 +1,23 @@
-const crypto = require("crypto");
 const User = require("../models/User");
 
-async function authenticateToken(req, res, next) {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res.status(401).json({
-            message: "Authentication required."
-        });
+async function requireSession(req, res, next) {
+    if (!req.session?.userId) {
+        return res.status(401).json({ message: "Please sign in to continue." });
     }
 
-    const token = authHeader.split(" ")[1];
-
     try {
-        const parts = token.split(".");
-
-        if (parts.length !== 3) {
-            return res.status(401).json({
-                message: "Invalid token."
-            });
-        }
-
-        const [header, payload, signature] = parts;
-
-        const tokenHeader = JSON.parse(
-            Buffer.from(header, "base64url").toString()
-        );
-
-        if (tokenHeader.alg !== "HS256") {
-            return res.status(401).json({
-                message: "Invalid token."
-            });
-        }
-
-        const expectedSignature = crypto
-            .createHmac("sha256", process.env.JWT_SECRET)
-            .update(`${header}.${payload}`)
-            .digest();
-
-        const actualSignature = Buffer.from(
-            signature,
-            "base64url"
-        );
-
-        if (
-            actualSignature.length !== expectedSignature.length ||
-            !crypto.timingSafeEqual(
-                actualSignature,
-                expectedSignature
-            )
-        ) {
-            return res.status(401).json({
-                message: "Invalid token."
-            });
-        }
-
-        const decoded = JSON.parse(
-            Buffer.from(payload, "base64url").toString()
-        );
-
-        if (
-            typeof decoded.sub !== "string" ||
-            !Number.isFinite(decoded.exp) ||
-            decoded.exp <= Math.floor(Date.now() / 1000)
-        ) {
-            return res.status(401).json({
-                message: "Token expired or invalid."
-            });
-        }
-
-        const user = await User.findById(decoded.sub).select("_id");
-
+        const user = await User.findById(req.session.userId).select("_id");
         if (!user) {
-            return res.status(401).json({
-                message: "User account not found."
-            });
+            req.session.destroy(() => {});
+            return res.status(401).json({ message: "Your account could not be found. Please sign in again." });
         }
 
         req.user = user;
         next();
-
     } catch (error) {
-        return res.status(401).json({
-            message: "Invalid or expired token."
-        });
+        console.error("Session authentication failed:", error.message);
+        return res.status(500).json({ message: "Unable to verify your session." });
     }
 }
 
-module.exports = authenticateToken;
+module.exports = requireSession;

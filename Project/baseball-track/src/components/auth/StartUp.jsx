@@ -1,15 +1,14 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import "../../style/startup.scss";
 
 function StartUp() {
 
     const navigate = useNavigate();
 
     return (
-        <div className="container mt-5">
-
-            <div className="card shadow p-4 mx-auto text-center"
-                style={{ maxWidth: "600px" }}>
+        <main className="startup-page">
+            <div className="card startup-card p-4 p-md-5 text-center">
 
                 {/* LOGO / TITLE */}
                 <h1 className="mb-3">
@@ -44,7 +43,7 @@ function StartUp() {
 
             </div>
 
-        </div>
+        </main>
     );
 }
 

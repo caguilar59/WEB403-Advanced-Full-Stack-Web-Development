@@ -4,14 +4,14 @@ import { useSelector } from "react-redux";
 import Navbar from "../navigations/navbar";
 import Calendar from "./calendar";
 import WorkoutForm from "./workoutform";
-import "../../style/workouts.css";
+import "../../style/workouts.scss";
 
 const WORKOUTS_URL = "/api/workouts";
 
 function Workouts() {
 
-    
-    const token = useSelector((state) => state.auth.token);
+
+    const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
 
     const [selectedDate, setSelectedDate] = useState(() => {
         const today = new Date();
@@ -28,16 +28,12 @@ function Workouts() {
 
         const fetchWorkouts = async () => {
 
-            if (!token) return;
+            if (!isAuthenticated) return;
 
             try {
                 const response = await fetch(
                     WORKOUTS_URL,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
+                    { credentials: "include" }
                 );
 
                 const data = await response.json().catch(() => ({}));
@@ -55,7 +51,7 @@ function Workouts() {
 
         fetchWorkouts();
 
-    }, [token]);
+    }, [isAuthenticated]);
 
     // Create or update a workout
     const handleSaveWorkout = async (newSession) => {
@@ -73,9 +69,9 @@ function Workouts() {
             const response = await fetch(url, {
                 method: isEditing ? "PUT" : "POST",
                 headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
+                    "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify(newSession)
             });
 
@@ -145,9 +141,7 @@ function Workouts() {
                 `${WORKOUTS_URL}/${workoutId}`,
                 {
                     method: "DELETE",
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
+                    credentials: "include"
                 }
             );
 
