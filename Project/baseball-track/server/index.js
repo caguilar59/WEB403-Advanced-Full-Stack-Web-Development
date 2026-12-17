@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const path = require("path");
 const connectDB = require("./config/db");
 const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
@@ -62,6 +63,15 @@ app.use("/api/performance", performanceRoutes);
 app.get("/api/health", (req, res) => {
     res.json({ ok: true });
 });
+
+// Serve the React production build from the same Render web service.
+if (process.env.NODE_ENV === "production") {
+    const buildDirectory = path.join(__dirname, "..", "build");
+    app.use(express.static(buildDirectory));
+    app.get(/^(?!\/api\/).*/, (req, res) => {
+        res.sendFile(path.join(buildDirectory, "index.html"));
+    });
+}
 
 // Start Server
 async function start() {
