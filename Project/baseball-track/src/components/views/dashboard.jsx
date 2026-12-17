@@ -71,13 +71,14 @@ function Dashboard() {
     const thisWeekStart = new Date(today);
     thisWeekStart.setDate(today.getDate() - today.getDay());
     const thisWeekStartKey = dateKey(thisWeekStart);
+    const todayKey = dateKey(today);
 
     const stats = useMemo(() => {
-        const thisWeekCount = workouts.filter((workout) => workout.date >= thisWeekStartKey && workout.date <= dateKey(today)).length;
+        const thisWeekCount = workouts.filter((workout) => workout.date >= thisWeekStartKey && workout.date <= todayKey).length;
         const totalMinutes = workouts.reduce((total, workout) => total + (Number(workout.duration) || 0), 0);
         const mostRecentWorkout = workouts[0]?.date;
         return { thisWeekCount, totalMinutes, mostRecentWorkout };
-    }, [workouts, thisWeekStartKey, today]);
+    }, [workouts, thisWeekStartKey, todayKey]);
 
     const latestPerformance = useMemo(() => {
         const seen = new Set();
