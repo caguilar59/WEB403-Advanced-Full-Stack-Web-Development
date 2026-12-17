@@ -59,5 +59,6 @@
     .workout-history-scroll {
         max-height: 55vh;
         min-height: 0;
+        overscroll-behavior: auto;
     }
 }
