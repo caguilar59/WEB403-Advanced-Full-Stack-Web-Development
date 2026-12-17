@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: chris-aguilar-portfolio
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./build
